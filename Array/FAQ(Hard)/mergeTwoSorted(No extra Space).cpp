@@ -146,48 +146,98 @@ Output:
 //-----------------------------X---------------------------
 
 //*Optimal-II [Shell Sort]
-#include <bits/stdc++.h>
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// class Solution{
+//     public:
+//         void merge(vector<int>& nums1,int m,vector<int>& nums2, int n ){
+//             int len=n+m;
+//             int gap=(len/2)+(len%2);
+           
+
+//             while(gap>0){
+//                 int left=0;
+//                 int right=left+gap;
+//                 while(right<len){
+//                     if(left<m && right>=m){
+//                         swapIfGreater(nums1,nums2,left,right-m);
+//                     }
+//                     else if(left>=m){
+//                         swapIfGreater(nums2,nums2,left-m,right-m);
+//                     }
+//                     else{
+//                         swapIfGreater(nums1,nums1,left,right);
+//                     }
+//                     left++,right++;
+
+//                 }
+//                 if(gap==1) break;
+//                 gap=(gap/2)+(gap%2);
+//             }
+
+//             for(int i=m;i<m+n;i++){
+//                 nums1[i]=nums2[i-m];
+//             }
+
+            
+//         }
+
+//     private:
+//         void swapIfGreater(vector<int>& arr1,vector<int>& arr2,int idx1,int idx2){
+//             if(arr1[idx1]>arr2[idx2]){
+//                 swap(arr1[idx1],arr2[idx2]);
+//             }
+//         }
+
+// };
+
+// int main(){
+//     int m,n;
+//     cin>>m>>n;
+//     vector<int> num1(m+n);
+//     vector<int> num2(n);
+//     for(int i=0;i<m;i++){
+//         cin>>num1[i];
+//     }
+//     for(int j=0;j<n;j++){
+//         cin>>num2[j];
+//     }
+//     Solution s;
+//     s.merge(num1,m,num2,n);
+//     for(int i:num1){
+//         cout<<i;
+//     }
+
+
+// }
+
+//*T.C: O((N+M)*log(N+M))
+//*S.C: O(1)
+
+//-------------------------X-----------------------
+
+//*Optimal-III
+#include<bits/stdc++.h>
 using namespace std;
 
 class Solution{
     public:
-        void merge(vector<int>& nums1,int m,vector<int>& nums2, int n ){
-            int len=n+m;
-            int gap=(len/2)+(len%2);
-           
-
-            while(gap>0){
-                int left=0;
-                int right=left+gap;
-                while(right<len){
-                    if(left<m && right>=m){
-                        swapIfGreater(nums1,nums2,left,right-m);
-                    }
-                    else if(left>=m){
-                        swapIfGreater(nums2,nums2,left-m,right-m);
-                    }
-                    else{
-                        swapIfGreater(nums1,nums1,left,right);
-                    }
-                    left++,right++;
+        void merge(vector<int>& nums1, int m, vector<int> nums2, int n){
+            int i=m-1,j=n-1;
+            int ind=n+m-1;
+            while(j>=0){
+                if(i>=0 && nums1[i]>=nums2[j]){
+                    nums1[ind]=nums1[i];
+                    ind--,i--;
 
                 }
-                if(gap==1) break;
-                gap=(gap/2)+(gap%2);
+                else{
+                    nums1[ind]=nums2[j];
+                    ind--,j--;
+                }
             }
-
-            for(int i=m;i<m+n;i++){
-                nums1[i]=nums2[i-m];
-            }
-
-            
-        }
-
-    private:
-        void swapIfGreater(vector<int>& arr1,vector<int>& arr2,int idx1,int idx2){
-            if(arr1[idx1]>arr2[idx2]){
-                swap(arr1[idx1],arr2[idx2]);
-            }
+            return;
         }
 
 };
@@ -212,5 +262,5 @@ int main(){
 
 }
 
-//*T.C: O((N+M)*log(N+M))
+//*T.C: O(N+M)
 //*S.C: O(1)
